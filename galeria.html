@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Galería | Academia Triunfadores</title>
+
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="css/galeria.css">
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg bg-dark navbar-dark fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html"><img src="img/logo.png" alt="Logo Academia Triunfadores" width="80"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse d-lg-flex justify-content-end" id="navbarNavDropdown">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="nosotros.html">Nosotros</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="galeria.html">Galería</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Servicios
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+                                <li><a class="dropdown-item" href="login.html">Login</a></li>
+                                <li><a class="dropdown-item" href="contactos.html">Contactos</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="my-5">
+            <h2 class="text-center mt-5 pt-5">NUESTRA GALERÍA</h2>
+            <div class="container">
+                <section class="galeria">
+                    <img src="galeria/img00.jpg" alt="Imagen 1 de la galería" class="img-galeria">
+                    <img src="galeria/img01.jpg" alt="Imagen 2 de la galería" class="img-galeria">
+                    <img src="galeria/img02.jpg" alt="Imagen 3 de la galería" class="img-galeria">
+                    <img src="galeria/img03.jpg" alt="Imagen 4 de la galería" class="img-galeria">
+                    <img src="galeria/img04.jpg" alt="Imagen 5 de la galería" class="img-galeria">
+                    <img src="galeria/img05.jpg" alt="Imagen 6 de la galería" class="img-galeria">
+                    <img src="galeria/img06.jpg" alt="Imagen 7 de la galería" class="img-galeria">
+                    <img src="galeria/img07.jpg" alt="Imagen 8 de la galería" class="img-galeria">
+                </section>
+            </div>
+        </main>
+
+        <div class="bg-dark py-5 text-white text-center">
+            <div style="font-size: 30px;">
+                <i class="bi bi-facebook mx-3"></i>
+                <i class="bi bi-instagram mx-3"></i>
+                <i class="bi bi-youtube mx-3"></i>
+                <i class="bi bi-twitter mx-3"></i>
+            </div>
+        </div>
+
+        <footer class="bg-dark text-white py-3 border-top border-secondary">
+            <p class="text-center mb-0">Todos los Derechos Reservados &copy; a Alejandro Montes Coronel</p>
+        </footer>
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>
+
+        <script>
+            $(document).ready(function () {
+                $(document).on("click", ".img-galeria", function () {
+                    $(".modelo").remove();
+                    var modelo = $('<div class="modelo"></div>')
+                        .append($('<img class="img-modelo" alt="Vista ampliada">').attr("src", $(this).attr("src")))
+                        .append('<div class="cerrar" aria-label="Cerrar">&times;</div>');
+                    $("body").append(modelo);
+                });
+
+                $(document).on("click", ".cerrar", function () {
+                    $(".modelo").remove();
+                });
+
+                $(document).on("click", ".modelo", function (e) {
+                    if (e.target === this) {
+                        $(this).remove();
+                    }
+                });
+
+                $(document).on("keyup", function (e) {
+                    if (e.key === "Escape") {
+                        $(".modelo").remove();
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>
